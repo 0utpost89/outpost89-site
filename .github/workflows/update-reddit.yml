@@ -11,33 +11,47 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
+    env:
+      REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+      REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
     steps:
       - uses: actions/checkout@v4
 
       - name: Fetch latest post and write reddit-latest.json
         run: |
           python3 - <<'PY'
+          import base64
           import json
+          import os
           import urllib.error
+          import urllib.parse
           import urllib.request
           import xml.etree.ElementTree as ET
           from datetime import datetime, timezone
 
           UA = "web:outpost89-site:v1.0 (by /u/outpost89)"
-          empty = {"title": None, "url": None, "subreddit": None, "updated": None}
+          EMPTY = {"title": None, "url": None, "subreddit": None, "updated": None}
+          OUT = "reddit-latest.json"
+
+
+          def load_existing():
+              try:
+                  with open(OUT, encoding="utf-8") as f:
+                      data = json.load(f)
+                  if data.get("title") and data.get("url"):
+                      return data
+              except (FileNotFoundError, json.JSONDecodeError, OSError):
+                  pass
+              return dict(EMPTY)
+
 
           def save(data):
-              with open("reddit-latest.json", "w", encoding="utf-8") as f:
+              with open(OUT, "w", encoding="utf-8") as f:
                   json.dump(data, f, indent=2)
                   f.write("\n")
 
-          def from_json():
-              req = urllib.request.Request(
-                  "https://www.reddit.com/user/outpost89/submitted.json?limit=1&raw_json=1",
-                  headers={"User-Agent": UA},
-              )
-              with urllib.request.urlopen(req, timeout=30) as resp:
-                  payload = json.load(resp)
+
+          def post_from_listing(payload):
               children = (payload.get("data") or {}).get("children") or []
               if not children:
                   return None
@@ -56,18 +70,61 @@ jobs:
                   "updated": updated,
               }
 
+
+          def from_oauth():
+              client_id = os.environ.get("REDDIT_CLIENT_ID")
+              client_secret = os.environ.get("REDDIT_CLIENT_SECRET")
+              if not client_id or not client_secret:
+                  print("No Reddit OAuth secrets; skipping oauth.reddit.com")
+                  return None
+              basic = base64.b64encode(f"{client_id}:{client_secret}".encode()).decode()
+              token_body = urllib.parse.urlencode({"grant_type": "client_credentials"}).encode()
+              token_req = urllib.request.Request(
+                  "https://www.reddit.com/api/v1/access_token",
+                  data=token_body,
+                  method="POST",
+                  headers={
+                      "Authorization": f"Basic {basic}",
+                      "User-Agent": UA,
+                      "Content-Type": "application/x-www-form-urlencoded",
+                  },
+              )
+              with urllib.request.urlopen(token_req, timeout=30) as resp:
+                  token = json.load(resp).get("access_token")
+              if not token:
+                  return None
+              api_req = urllib.request.Request(
+                  "https://oauth.reddit.com/user/outpost89/submitted?limit=1&raw_json=1",
+                  headers={"Authorization": f"Bearer {token}", "User-Agent": UA},
+              )
+              with urllib.request.urlopen(api_req, timeout=30) as resp:
+                  return post_from_listing(json.load(resp))
+
+
+          def from_public_json():
+              req = urllib.request.Request(
+                  "https://www.reddit.com/user/outpost89/submitted.json?limit=1&raw_json=1",
+                  headers={"User-Agent": UA},
+              )
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  return post_from_listing(json.load(resp))
+
+
           def from_rss_xml(path):
               tree = ET.parse(path)
               root = tree.getroot()
               atom = "{http://www.w3.org/2005/Atom}"
               entry = root.find(f"{atom}entry")
               if entry is not None:
+                  title = entry.findtext(f"{atom}title")
+                  if title and title.strip().lower() == "not found":
+                      return None
                   link_el = entry.find(f"{atom}link")
                   href = link_el.get("href") if link_el is not None else None
                   cat_el = entry.find(f"{atom}category")
                   subreddit = cat_el.get("label") if cat_el is not None else None
                   return {
-                      "title": entry.findtext(f"{atom}title"),
+                      "title": title,
                       "url": href,
                       "subreddit": subreddit,
                       "updated": entry.findtext(f"{atom}updated"),
@@ -91,44 +148,50 @@ jobs:
                       }
               return None
 
-          data = empty
-          try:
-              parsed = from_json()
-              if parsed and parsed.get("title") and parsed.get("url"):
-                  data = parsed
-                  print("Loaded latest post from Reddit JSON")
-              else:
-                  print("Reddit JSON returned no submissions")
-          except (urllib.error.URLError, urllib.error.HTTPError, json.JSONDecodeError, OSError) as err:
-              print(f"Reddit JSON failed: {err}")
 
-          if not data.get("title"):
+          existing = load_existing()
+          fetched = None
+
+          for name, fn in (
+              ("OAuth API", from_oauth),
+              ("public JSON", from_public_json),
+          ):
+              try:
+                  fetched = fn()
+                  if fetched and fetched.get("title") and fetched.get("url"):
+                      print(f"Loaded latest post via {name}")
+                      break
+                  print(f"{name} returned no submissions")
+                  fetched = None
+              except (urllib.error.URLError, urllib.error.HTTPError, json.JSONDecodeError, OSError, KeyError) as err:
+                  print(f"{name} failed: {err}")
+                  fetched = None
+
+          if not fetched:
               import subprocess
               subprocess.run(
                   [
-                      "curl",
-                      "-sSL",
-                      "--retry",
-                      "3",
-                      "--retry-delay",
-                      "5",
-                      "-A",
-                      UA,
+                      "curl", "-sSL", "--retry", "3", "--retry-delay", "5",
+                      "-A", UA,
                       "https://www.reddit.com/user/outpost89/submitted/.rss",
-                      "-o",
-                      "feed.xml",
+                      "-o", "feed.xml",
                   ],
                   check=False,
               )
               try:
-                  parsed = from_rss_xml("feed.xml")
-                  if parsed and parsed.get("title") and parsed.get("url"):
-                      data = parsed
-                      print("Loaded latest post from Reddit RSS")
+                  fetched = from_rss_xml("feed.xml")
+                  if fetched and fetched.get("title") and fetched.get("url"):
+                      print("Loaded latest post via RSS")
+                  else:
+                      fetched = None
               except ET.ParseError as err:
                   print(f"RSS parse failed: {err}")
 
-          save(data)
+          if fetched:
+              save(fetched)
+          else:
+              print("Reddit fetch failed; keeping existing reddit-latest.json")
+              save(existing)
           PY
 
       - name: Commit if changed
