@@ -14,39 +14,121 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Fetch latest post from Reddit RSS
-        run: |
-          curl -sSL --retry 3 --retry-delay 5 \
-            -A "web:outpost89-site:v1.0 (by /u/outpost89)" \
-            "https://www.reddit.com/user/outpost89/submitted/.rss" \
-            -o feed.xml || echo "<feed></feed>" > feed.xml
-
-      - name: Parse feed and write reddit-latest.json
+      - name: Fetch latest post and write reddit-latest.json
         run: |
           python3 - <<'PY'
           import json
+          import urllib.error
+          import urllib.request
           import xml.etree.ElementTree as ET
+          from datetime import datetime, timezone
 
-          ns = {"a": "http://www.w3.org/2005/Atom"}
-          data = {"title": None, "url": None, "subreddit": None, "updated": None}
+          UA = "web:outpost89-site:v1.0 (by /u/outpost89)"
+          empty = {"title": None, "url": None, "subreddit": None, "updated": None}
 
-          try:
-              tree = ET.parse("feed.xml")
-              entry = tree.getroot().find("a:entry", ns)
+          def save(data):
+              with open("reddit-latest.json", "w", encoding="utf-8") as f:
+                  json.dump(data, f, indent=2)
+                  f.write("\n")
+
+          def from_json():
+              req = urllib.request.Request(
+                  "https://www.reddit.com/user/outpost89/submitted.json?limit=1&raw_json=1",
+                  headers={"User-Agent": UA},
+              )
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  payload = json.load(resp)
+              children = (payload.get("data") or {}).get("children") or []
+              if not children:
+                  return None
+              post = children[0]["data"]
+              permalink = post.get("permalink") or ""
+              if permalink and not permalink.startswith("http"):
+                  permalink = "https://www.reddit.com" + permalink
+              created = post.get("created_utc")
+              updated = None
+              if created is not None:
+                  updated = datetime.fromtimestamp(float(created), tz=timezone.utc).isoformat()
+              return {
+                  "title": post.get("title"),
+                  "url": permalink or None,
+                  "subreddit": post.get("subreddit_name_prefixed"),
+                  "updated": updated,
+              }
+
+          def from_rss_xml(path):
+              tree = ET.parse(path)
+              root = tree.getroot()
+              atom = "{http://www.w3.org/2005/Atom}"
+              entry = root.find(f"{atom}entry")
               if entry is not None:
-                  title = entry.findtext("a:title", default=None, namespaces=ns)
-                  link_el = entry.find("a:link", ns)
-                  url = link_el.get("href") if link_el is not None else None
-                  updated = entry.findtext("a:updated", default=None, namespaces=ns)
-                  cat_el = entry.find("a:category", ns)
+                  link_el = entry.find(f"{atom}link")
+                  href = link_el.get("href") if link_el is not None else None
+                  cat_el = entry.find(f"{atom}category")
                   subreddit = cat_el.get("label") if cat_el is not None else None
-                  data = {"title": title, "url": url, "subreddit": subreddit, "updated": updated}
-          except ET.ParseError:
-              pass
+                  return {
+                      "title": entry.findtext(f"{atom}title"),
+                      "url": href,
+                      "subreddit": subreddit,
+                      "updated": entry.findtext(f"{atom}updated"),
+                  }
+              channel = root.find("channel")
+              if channel is not None:
+                  item = channel.find("item")
+                  if item is not None:
+                      link = item.findtext("link")
+                      subreddit = None
+                      for cat in item.findall("category"):
+                          label = (cat.text or "").strip()
+                          if label.startswith("r/"):
+                              subreddit = label
+                              break
+                      return {
+                          "title": item.findtext("title"),
+                          "url": link,
+                          "subreddit": subreddit,
+                          "updated": item.findtext("pubDate"),
+                      }
+              return None
 
-          with open("reddit-latest.json", "w") as f:
-              json.dump(data, f, indent=2)
-              f.write("\n")
+          data = empty
+          try:
+              parsed = from_json()
+              if parsed and parsed.get("title") and parsed.get("url"):
+                  data = parsed
+                  print("Loaded latest post from Reddit JSON")
+              else:
+                  print("Reddit JSON returned no submissions")
+          except (urllib.error.URLError, urllib.error.HTTPError, json.JSONDecodeError, OSError) as err:
+              print(f"Reddit JSON failed: {err}")
+
+          if not data.get("title"):
+              import subprocess
+              subprocess.run(
+                  [
+                      "curl",
+                      "-sSL",
+                      "--retry",
+                      "3",
+                      "--retry-delay",
+                      "5",
+                      "-A",
+                      UA,
+                      "https://www.reddit.com/user/outpost89/submitted/.rss",
+                      "-o",
+                      "feed.xml",
+                  ],
+                  check=False,
+              )
+              try:
+                  parsed = from_rss_xml("feed.xml")
+                  if parsed and parsed.get("title") and parsed.get("url"):
+                      data = parsed
+                      print("Loaded latest post from Reddit RSS")
+              except ET.ParseError as err:
+                  print(f"RSS parse failed: {err}")
+
+          save(data)
           PY
 
       - name: Commit if changed
