@@ -1213,9 +1213,7 @@
     })();
 
     /* === LATEST REDDIT POST ===
-       Reddit blocks direct browser requests (CORS), so a GitHub Action
-       fetches this server-side every few hours and writes reddit-latest.json.
-       This just reads that local file. */
+       Data lives in reddit-latest.json (edit on GitHub or use Actions → Pin Reddit post to site). */
     (function() {
       const container = document.getElementById('reddit-card-container');
       const escapeHtml = (str) => String(str).replace(/[&<>"']/g, (c) => ({
@@ -1236,9 +1234,9 @@
       const showEmpty = () => {
         container.innerHTML = `
           <a href="https://reddit.com/user/outpost89" target="_blank" rel="noopener" class="reddit-card reveal visible">
-            <div class="reddit-title">No posts yet <span class="reddit-tag">REDDIT</span></div>
+            <div class="reddit-title">See my posts on Reddit <span class="reddit-tag">REDDIT</span></div>
             <div class="reddit-meta">
-              <span>Check back soon</span>
+              <span>u/outpost89</span>
               <span class="reddit-cta">VISIT PROFILE &rarr;</span>
             </div>
           </a>`;
