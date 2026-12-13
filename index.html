@@ -6,7 +6,9 @@
   <title>OUTPOST 89 — SIGNAL</title>
   <meta name="description" content="Outpost 89 — web tools and projects from one bloke figuring it out as he goes." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Press+Start+2P&family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&family=Press+Start+2P&family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { corePlugins: { preflight: false } };</script>
   <style>
     :root {
       --nav-pad-y: 0.8rem;
@@ -1253,6 +1255,212 @@
     @media (prefers-reduced-motion: reduce) {
       .o89-cassette-stage.is-playing .o89-reel-spin { animation: none; }
     }
+
+    /* ==================== SHORTWAVE TUNER ==================== */
+    .shortwave-tuner-wrap {
+      padding: 0 0 2.5rem;
+    }
+
+    .shortwave-tuner-wrap .o89-deck-wrapper {
+      max-width: none;
+      width: 100%;
+    }
+
+    .shortwave-tuner-wrap,
+    .shortwave-tuner-wrap * {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .shortwave-tuner-wrap .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .shortwave-tuner-wrap .font-lcd {
+      font-family: 'Share Tech Mono', 'JetBrains Mono', monospace;
+    }
+
+    .shortwave-tuner-wrap .tuner-chassis {
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.012) 0px,
+          rgba(255, 255, 255, 0.012) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        linear-gradient(180deg, #1a222d 0%, #111720 45%, #0c1118 100%);
+      border: 1px solid #2b3646;
+      box-shadow:
+        0 28px 65px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.7);
+    }
+
+    .shortwave-tuner-wrap .chassis-screw {
+      width: 11px;
+      height: 11px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 35%, #465366, #18202b 75%);
+      border: 1px solid #090d14;
+      box-shadow: 0 1px 1px rgba(255, 255, 255, 0.14), inset 0 1px 2px rgba(0, 0, 0, 0.8);
+      position: relative;
+    }
+
+    .shortwave-tuner-wrap .chassis-screw::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border-radius: 9999px;
+      background: #0d1219;
+      box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.9);
+    }
+
+    .shortwave-tuner-wrap .inner-bezel {
+      background: linear-gradient(180deg, #131b26 0%, #0d131c 100%);
+      border: 1.5px solid rgba(94, 212, 232, 0.45);
+      box-shadow:
+        0 0 14px rgba(56, 189, 248, 0.16),
+        inset 0 0 18px rgba(56, 189, 248, 0.08),
+        inset 0 2px 6px rgba(0, 0, 0, 0.8);
+    }
+
+    .shortwave-tuner-wrap .inner-bezel.power-off {
+      border-color: rgba(71, 85, 105, 0.45);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.85);
+    }
+
+    .shortwave-tuner-wrap .lcd-display {
+      background: linear-gradient(180deg, #070b11 0%, #0b121c 100%);
+      border: 1px solid #263345;
+      box-shadow:
+        inset 0 2px 6px rgba(0, 0, 0, 0.95),
+        0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .shortwave-tuner-wrap .lcd-digits {
+      text-shadow: 0 0 10px rgba(56, 189, 248, 0.75), 0 0 2px rgba(186, 230, 253, 0.9);
+    }
+
+    .shortwave-tuner-wrap .power-off .lcd-digits {
+      color: #334155 !important;
+      text-shadow: none;
+    }
+
+    .shortwave-tuner-wrap .dial-window {
+      background:
+        radial-gradient(ellipse 85% 45% at 50% 100%, rgba(217, 155, 82, 0.18), transparent 72%),
+        linear-gradient(180deg, #090e16 0%, #101722 55%, #161b22 100%);
+      border: 1px solid #2a3748;
+      box-shadow:
+        inset 0 4px 12px rgba(0, 0, 0, 0.92),
+        inset 0 0 1px rgba(255, 255, 255, 0.18),
+        0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .shortwave-tuner-wrap .dial-window::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 38%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, transparent 100%);
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    .shortwave-tuner-wrap .power-off #scaleBody {
+      filter: brightness(0.35) saturate(0.2);
+    }
+
+    .shortwave-tuner-wrap .tuner-slider.power-off {
+      filter: brightness(0.45) saturate(0.25);
+    }
+
+    .shortwave-tuner-wrap .tuning-needle {
+      transition: left 40ms linear;
+      box-shadow: 0 0 8px rgba(239, 68, 68, 0.95), 0 0 18px rgba(239, 68, 68, 0.65);
+    }
+
+    .shortwave-tuner-wrap .needle-prism {
+      width: 0;
+      height: 0;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 7px solid #ff5a5a;
+      filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.95));
+    }
+
+    .shortwave-tuner-wrap .slider-groove {
+      background: #06090f;
+      border: 1px solid #242f3f;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.95), 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+
+    .shortwave-tuner-wrap .tuner-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 28px;
+      background: transparent;
+      outline: none;
+      cursor: pointer;
+      position: relative;
+      z-index: 10;
+    }
+
+    .shortwave-tuner-wrap .tuner-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
+      background:
+        conic-gradient(from 45deg, #2b3748, #5c6f87, #263140, #647891, #2b3748);
+      border: 2.5px solid #53c8e8;
+      box-shadow:
+        0 0 10px rgba(56, 189, 248, 0.65),
+        inset 0 0 4px rgba(186, 230, 253, 0.7),
+        0 4px 10px rgba(0, 0, 0, 0.85);
+      cursor: grab;
+      transition: transform 80ms ease, box-shadow 120ms ease;
+    }
+
+    .shortwave-tuner-wrap .tuner-slider::-webkit-slider-thumb:active {
+      cursor: grabbing;
+      transform: scale(1.07);
+      box-shadow:
+        0 0 15px rgba(56, 189, 248, 0.95),
+        inset 0 0 5px rgba(224, 242, 254, 0.9),
+        0 4px 12px rgba(0, 0, 0, 0.9);
+    }
+
+    .shortwave-tuner-wrap .tuner-slider::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
+      background:
+        conic-gradient(from 45deg, #2b3748, #5c6f87, #263140, #647891, #2b3748);
+      border: 2.5px solid #53c8e8;
+      box-shadow:
+        0 0 10px rgba(56, 189, 248, 0.65),
+        inset 0 0 4px rgba(186, 230, 253, 0.7),
+        0 4px 10px rgba(0, 0, 0, 0.85);
+      cursor: grab;
+    }
+
+    .shortwave-tuner-wrap .yt-audio-sink {
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      width: 10px;
+      height: 10px;
+      opacity: 0.001;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
   </style>
 </head>
 <body>
@@ -1530,6 +1738,91 @@
               <div id="o89YtFrame"></div>
             </div>
           </section>
+      </div>
+    </section>
+
+    <section class="shortwave-tuner-wrap" id="shortwave-tuner" aria-label="Shortwave radio frequency tuner">
+      <div class="container">
+        <section
+          id="shortwaveTunerWidget"
+          aria-label="Shortwave Radio Frequency Tuner"
+          class="tuner-chassis relative w-full max-w-4xl mx-auto rounded-2xl px-6 py-5 sm:px-8 sm:py-6 font-[Inter,system-ui,sans-serif]"
+        >
+          <span class="chassis-screw absolute top-3 left-3"></span>
+          <span class="chassis-screw absolute top-3 right-3"></span>
+          <span class="chassis-screw absolute bottom-3 left-3"></span>
+          <span class="chassis-screw absolute bottom-3 right-3"></span>
+
+          <div class="o89-deck-title" style="margin: -4px 0 14px;">
+            <span>// SHORTWAVE TUNER</span>
+            <span style="font-size: 10px; color: #64748b; letter-spacing: 0.08em;">6.0–18.0 MHz</span>
+          </div>
+
+          <div id="innerBezel" class="inner-bezel power-off rounded-xl px-4 py-3.5 sm:px-5 sm:py-4 transition-all duration-200">
+            <div class="flex items-center justify-between gap-3 mb-3">
+              <div class="flex items-center gap-3.5">
+                <button
+                  id="powerBtn"
+                  type="button"
+                  aria-pressed="false"
+                  class="px-3 py-1.5 rounded-lg border-2 border-slate-500 bg-[#141d29] text-slate-100 hover:border-slate-300 shadow-[0_2px_8px_rgba(0,0,0,0.6)] transition flex items-center gap-2 cursor-pointer font-mono-tech text-xs font-semibold tracking-wider"
+                >
+                  <span id="powerLed" class="w-2.5 h-2.5 rounded-full bg-slate-500 transition-all"></span>
+                  <span id="powerLabel">OFF</span>
+                </button>
+                <span class="font-mono-tech text-xs sm:text-sm tracking-[0.14em] text-slate-300/90 uppercase">
+                  SHORTWAVE SCALE
+                </span>
+              </div>
+
+              <div class="lcd-display px-3 py-1 rounded-md flex items-baseline gap-1.5">
+                <span id="freqReadout" class="lcd-digits font-lcd text-xl sm:text-2xl text-sky-400 tracking-wider tabular-nums">7.20</span>
+                <span class="font-mono-tech text-[11px] text-sky-300/75">MHz</span>
+              </div>
+            </div>
+
+            <div id="scaleBody" class="transition-all duration-200">
+              <div id="scaleTrack" class="dial-window relative h-16 sm:h-[74px] rounded-lg overflow-hidden cursor-pointer">
+                <div id="scaleTicks" class="absolute inset-0 pointer-events-none"></div>
+                <div id="stationMarkers" class="absolute inset-0 pointer-events-none"></div>
+                <div
+                  id="tuningNeedle"
+                  class="tuning-needle absolute top-0 bottom-0 w-[2px] bg-[#ff4d4d] z-20 pointer-events-none"
+                  style="left: 10%;"
+                >
+                  <div class="needle-prism -ml-[5px] -mt-[1px]"></div>
+                </div>
+              </div>
+
+              <div class="flex justify-between text-[11px] font-mono-tech text-slate-400 mt-2 px-0.5 tabular-nums">
+                <span>6.0 MHz</span>
+                <span>9.0 MHz</span>
+                <span>12.0 MHz</span>
+                <span>15.0 MHz</span>
+                <span>18.0 MHz</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative mt-4 sm:mt-5 px-2">
+            <div id="sliderRailTicks" class="absolute inset-x-4 inset-y-0 pointer-events-none"></div>
+            <div class="slider-groove absolute left-2 right-2 top-1/2 -translate-y-1/2 h-[6px] rounded-full pointer-events-none"></div>
+            <input
+              id="freqSlider"
+              type="range"
+              min="6.0"
+              max="18.0"
+              step="0.02"
+              value="7.2"
+              aria-label="Drag slide to tune frequency"
+              class="tuner-slider power-off block transition-all duration-200"
+            />
+          </div>
+
+          <div id="ytAudioSink" class="yt-audio-sink" aria-hidden="true">
+            <div id="swYtPlayerMount"></div>
+          </div>
+        </section>
       </div>
     </section>
 
@@ -2178,6 +2471,385 @@
 
       // Boot initial tape
       loadTape(0, false);
+    })();
+
+    /* === SHORTWAVE TUNER (hidden YouTube audio) === */
+    (function () {
+      if (!document.getElementById("shortwaveTunerWidget")) return;
+
+      const PLAYLIST_ID = "PLOctrX5lu_Km60yDWFzscZjPl8jsqb4s_";
+      const MIN_FREQ = 6.0;
+      const MAX_FREQ = 18.0;
+      const LOCK_BANDWIDTH = 0.28;
+
+      const DEFAULT_FREQUENCIES = [
+        { id: "ch-1", freq: 7.2, videoId: "yElFL2_hLkg" },
+        { id: "ch-2", freq: 9.4, videoId: "-7MOgGS7Sco" },
+        { id: "ch-3", freq: 11.8, videoId: "Ayz0kzlFB-Q" },
+        { id: "ch-4", freq: 14.3, videoId: "idEdB4lV5I8" },
+        { id: "ch-5", freq: 16.6, videoId: "y-wSRyqhffc" }
+      ];
+
+      const programmedChannels = JSON.parse(JSON.stringify(DEFAULT_FREQUENCIES));
+      let currentFreq = 7.2;
+      let lockedChannelId = null;
+      let isPoweredOn = false;
+      const channelBroadcastState = {};
+      let swYtPlayer = null;
+      let swYtApiReady = false;
+      let swPendingVideoLoad = null;
+      let currentLockStrength = 0;
+      let swPlayerCreated = false;
+      let audioCtx = null;
+      let staticGain = null;
+
+      const innerBezel = document.getElementById("innerBezel");
+      const powerBtn = document.getElementById("powerBtn");
+      const powerLed = document.getElementById("powerLed");
+      const powerLabel = document.getElementById("powerLabel");
+      const freqReadout = document.getElementById("freqReadout");
+      const scaleTrack = document.getElementById("scaleTrack");
+      const scaleTicks = document.getElementById("scaleTicks");
+      const stationMarkers = document.getElementById("stationMarkers");
+      const tuningNeedle = document.getElementById("tuningNeedle");
+      const sliderRailTicks = document.getElementById("sliderRailTicks");
+      const freqSlider = document.getElementById("freqSlider");
+
+      function initStaticAudio() {
+        if (audioCtx) {
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          return;
+        }
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+
+        audioCtx = new AudioContextClass();
+        const bufferSize = audioCtx.sampleRate * 3;
+        const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.045;
+          b6 = white * 0.115926;
+        }
+
+        const whiteNoise = audioCtx.createBufferSource();
+        whiteNoise.buffer = noiseBuffer;
+        whiteNoise.loop = true;
+        const bandpass = audioCtx.createBiquadFilter();
+        bandpass.type = "bandpass";
+        bandpass.frequency.value = 1450;
+        bandpass.Q.value = 0.9;
+        staticGain = audioCtx.createGain();
+        staticGain.gain.value = 0;
+        whiteNoise.connect(bandpass);
+        bandpass.connect(staticGain);
+        staticGain.connect(audioCtx.destination);
+        whiteNoise.start(0);
+      }
+
+      function togglePower() {
+        isPoweredOn = !isPoweredOn;
+        powerBtn.setAttribute("aria-pressed", String(isPoweredOn));
+
+        if (isPoweredOn) {
+          initStaticAudio();
+          innerBezel.classList.remove("power-off");
+          freqSlider.classList.remove("power-off");
+          powerBtn.classList.remove("border-slate-500", "text-slate-100");
+          powerBtn.classList.add("border-emerald-400", "text-emerald-300", "shadow-[0_0_12px_rgba(52,211,153,0.35)]");
+          powerLed.classList.remove("bg-slate-500");
+          powerLed.classList.add("bg-emerald-400", "shadow-[0_0_8px_#34d399]");
+          powerLabel.textContent = "ON";
+          setFrequency(currentFreq);
+        } else {
+          innerBezel.classList.add("power-off");
+          freqSlider.classList.add("power-off");
+          powerBtn.classList.remove("border-emerald-400", "text-emerald-300", "shadow-[0_0_12px_rgba(52,211,153,0.35)]");
+          powerBtn.classList.add("border-slate-500", "text-slate-100");
+          powerLed.classList.remove("bg-emerald-400", "shadow-[0_0_8px_#34d399]");
+          powerLed.classList.add("bg-slate-500");
+          powerLabel.textContent = "OFF";
+          returnToStatic();
+          updateAudioMix(0);
+        }
+      }
+
+      function updateAudioMix(lockStrength) {
+        currentLockStrength = lockStrength;
+        const masterVol = isPoweredOn ? 0.7 : 0;
+
+        if (staticGain && audioCtx) {
+          const staticTarget = masterVol * (1 - lockStrength * 0.92) * 0.45;
+          staticGain.gain.setTargetAtTime(staticTarget, audioCtx.currentTime, 0.04);
+        }
+
+        if (swYtPlayer && typeof swYtPlayer.setVolume === "function") {
+          const ytVol = Math.round(masterVol * lockStrength * 100);
+          try {
+            swYtPlayer.setVolume(ytVol);
+            if (ytVol === 0 && typeof swYtPlayer.mute === "function") swYtPlayer.mute();
+            else if (ytVol > 0 && typeof swYtPlayer.unMute === "function") swYtPlayer.unMute();
+          } catch (_) {}
+        }
+      }
+
+      function renderScaleMarkers() {
+        scaleTicks.innerHTML = "";
+        stationMarkers.innerHTML = "";
+        sliderRailTicks.innerHTML = "";
+
+        const totalSteps = 84;
+        for (let i = 0; i <= totalSteps; i++) {
+          const pct = (i / totalSteps) * 100;
+          const isMajor = i % 7 === 0;
+          const tick = document.createElement("div");
+          tick.className = isMajor
+            ? "absolute bottom-0 w-[1.5px] h-5 bg-slate-300/70"
+            : "absolute bottom-0 w-[1px] h-2.5 bg-slate-400/35";
+          tick.style.left = `${pct}%`;
+          scaleTicks.appendChild(tick);
+        }
+
+        const railSteps = 96;
+        for (let i = 0; i <= railSteps; i++) {
+          const pct = (i / railSteps) * 100;
+          const isMajor = i % 8 === 0;
+          const topTick = document.createElement("div");
+          topTick.className = isMajor
+            ? "absolute top-0 w-[1px] h-2 bg-slate-400/65"
+            : "absolute top-0.5 w-[1px] h-1.5 bg-slate-500/40";
+          topTick.style.left = `${pct}%`;
+          const botTick = document.createElement("div");
+          botTick.className = isMajor
+            ? "absolute bottom-0 w-[1px] h-2 bg-slate-400/65"
+            : "absolute bottom-0.5 w-[1px] h-1.5 bg-slate-500/40";
+          botTick.style.left = `${pct}%`;
+          sliderRailTicks.appendChild(topTick);
+          sliderRailTicks.appendChild(botTick);
+        }
+
+        programmedChannels.forEach((ch) => {
+          const pct = ((ch.freq - MIN_FREQ) / (MAX_FREQ - MIN_FREQ)) * 100;
+          const marker = document.createElement("div");
+          marker.className = "absolute top-2 -translate-x-1/2 flex flex-col items-center";
+          marker.style.left = `${pct}%`;
+          marker.innerHTML = `
+          <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+          <span class="text-[10px] font-mono-tech text-slate-300/85 mt-1 tabular-nums">${ch.freq.toFixed(1)}</span>
+        `;
+          stationMarkers.appendChild(marker);
+        });
+      }
+
+      function pickRandomJumpFraction() {
+        const offsets = [0.25, 0.5, 0.75];
+        return offsets[Math.floor(Math.random() * offsets.length)];
+      }
+
+      function parseYouTubeId(input) {
+        if (!input) return "";
+        const trimmed = input.trim();
+        const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/;
+        const match = trimmed.match(regExp);
+        if (match && match[1]) return match[1];
+        if (/^[A-Za-z0-9_-]{11}$/.test(trimmed)) return trimmed;
+        return trimmed;
+      }
+
+      function activateChannelBroadcast(channel) {
+        if (!isPoweredOn) return;
+
+        const vidId = parseYouTubeId(channel.videoId);
+        const now = Date.now();
+        let state = channelBroadcastState[channel.id];
+        let startSec = 0;
+        let isFirstDiscovery = false;
+
+        if (state) {
+          const elapsedSec = (now - state.startedAtMs) / 1000;
+          const currentBroadcastPos = state.initialOffsetSec + elapsedSec;
+          if (state.durationSec && currentBroadcastPos >= state.durationSec - 3) {
+            delete channelBroadcastState[channel.id];
+            state = null;
+          } else {
+            startSec = Math.floor(currentBroadcastPos);
+          }
+        }
+
+        if (!state) {
+          isFirstDiscovery = true;
+          const jumpFraction = pickRandomJumpFraction();
+          startSec = Math.round(jumpFraction * 120);
+          state = {
+            startedAtMs: now,
+            initialOffsetSec: startSec,
+            jumpFraction,
+            durationSec: null
+          };
+          channelBroadcastState[channel.id] = state;
+        }
+
+        if (swYtApiReady && swYtPlayer && typeof swYtPlayer.loadVideoById === "function") {
+          try {
+            swYtPlayer.loadVideoById({ videoId: vidId, startSeconds: startSec });
+            setTimeout(() => {
+              if (!isPoweredOn || lockedChannelId !== channel.id) return;
+              if (swYtPlayer && typeof swYtPlayer.getDuration === "function") {
+                const dur = swYtPlayer.getDuration();
+                if (dur > 15) {
+                  state.durationSec = dur;
+                  if (isFirstDiscovery) {
+                    const exactSec = Math.max(5, Math.min(Math.floor(dur - 8), Math.floor(dur * state.jumpFraction)));
+                    state.startedAtMs = Date.now();
+                    state.initialOffsetSec = exactSec;
+                    swYtPlayer.seekTo(exactSec, true);
+                  } else {
+                    const elapsedSinceTune = (Date.now() - state.startedAtMs) / 1000;
+                    const livePos = Math.floor(state.initialOffsetSec + elapsedSinceTune);
+                    if (livePos >= dur - 3) {
+                      delete channelBroadcastState[channel.id];
+                      returnToStatic();
+                      updateAudioMix(0);
+                    } else {
+                      swYtPlayer.seekTo(livePos, true);
+                    }
+                  }
+                }
+              }
+            }, 1100);
+          } catch (_) {
+            swPendingVideoLoad = { vidId, startSec };
+          }
+        } else {
+          swPendingVideoLoad = { vidId, startSec };
+        }
+      }
+
+      function returnToStatic() {
+        lockedChannelId = null;
+        if (swYtPlayer && typeof swYtPlayer.stopVideo === "function") {
+          try {
+            swYtPlayer.stopVideo();
+          } catch (_) {}
+        }
+      }
+
+      function setFrequency(newFreq) {
+        currentFreq = Math.max(MIN_FREQ, Math.min(MAX_FREQ, Number(newFreq)));
+        freqReadout.textContent = currentFreq.toFixed(2);
+        freqSlider.value = currentFreq.toFixed(2);
+        const pct = ((currentFreq - MIN_FREQ) / (MAX_FREQ - MIN_FREQ)) * 100;
+        tuningNeedle.style.left = `${pct}%`;
+
+        if (!isPoweredOn) return;
+
+        let closest = null;
+        let minDist = Infinity;
+        for (const ch of programmedChannels) {
+          const d = Math.abs(currentFreq - ch.freq);
+          if (d < minDist) {
+            minDist = d;
+            closest = ch;
+          }
+        }
+
+        const lockProximity = closest && minDist <= LOCK_BANDWIDTH
+          ? Math.max(0, 1 - minDist / LOCK_BANDWIDTH)
+          : 0;
+
+        if (closest && minDist <= LOCK_BANDWIDTH * 0.55) {
+          if (lockedChannelId !== closest.id) {
+            lockedChannelId = closest.id;
+            activateChannelBroadcast(closest);
+          }
+        } else if (lockedChannelId !== null) {
+          returnToStatic();
+        }
+
+        updateAudioMix(lockProximity);
+      }
+
+      function createSwYtPlayer() {
+        if (swPlayerCreated) return;
+        swPlayerCreated = true;
+        swYtPlayer = new YT.Player("swYtPlayerMount", {
+          height: "10",
+          width: "10",
+          playerVars: {
+            autoplay: 1,
+            controls: 0,
+            rel: 0,
+            modestbranding: 1,
+            playsinline: 1,
+            origin: window.location.origin,
+            listType: "playlist",
+            list: PLAYLIST_ID
+          },
+          events: {
+            onReady: () => {
+              swYtApiReady = true;
+              if (swPendingVideoLoad && isPoweredOn) {
+                const { vidId, startSec } = swPendingVideoLoad;
+                swPendingVideoLoad = null;
+                swYtPlayer.loadVideoById({ videoId: vidId, startSeconds: startSec });
+              }
+            },
+            onStateChange: (event) => {
+              if (event.data === 1 && isPoweredOn) {
+                updateAudioMix(currentLockStrength || 1);
+              }
+              if (event.data === 0) {
+                if (lockedChannelId) delete channelBroadcastState[lockedChannelId];
+                returnToStatic();
+                updateAudioMix(0);
+              }
+            }
+          }
+        });
+      }
+
+      powerBtn.addEventListener("click", togglePower);
+      freqSlider.addEventListener("input", (e) => setFrequency(parseFloat(e.target.value)));
+
+      let scrubbingScale = false;
+      const freqFromScaleEvent = (e) => {
+        const rect = scaleTrack.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+        return MIN_FREQ + ratio * (MAX_FREQ - MIN_FREQ);
+      };
+
+      scaleTrack.addEventListener("mousedown", (e) => {
+        scrubbingScale = true;
+        setFrequency(freqFromScaleEvent(e));
+      });
+      window.addEventListener("mousemove", (e) => {
+        if (scrubbingScale) setFrequency(freqFromScaleEvent(e));
+      });
+      window.addEventListener("mouseup", () => {
+        scrubbingScale = false;
+      });
+
+      const prevSwYtReady = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = function () {
+        if (typeof prevSwYtReady === "function") prevSwYtReady();
+        createSwYtPlayer();
+      };
+
+      if (window.YT && window.YT.Player) {
+        createSwYtPlayer();
+      }
+
+      renderScaleMarkers();
+      setFrequency(7.2);
     })();
 
     /* === STATUS CYCLE === */
