@@ -6,7 +6,7 @@
   <title>OUTPOST 89 — SIGNAL</title>
   <meta name="description" content="Outpost 89 — web tools and projects from one bloke figuring it out as he goes." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Press+Start+2P&family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet" />
   <style>
     :root {
       --nav-pad-y: 0.8rem;
@@ -265,7 +265,7 @@
 
     /* ==================== HERO ==================== */
     .hero {
-      padding: 5rem 0 4rem;
+      padding: 5rem 0 2.5rem;
       text-align: center;
       position: relative;
       overflow: hidden;
@@ -413,6 +413,7 @@
     }
 
     /* ==================== TOOLS ==================== */
+    #tools .section-label { padding-top: 2rem; }
     #tools, #games { padding-bottom: 3rem; }
 
     .tools-grid {
@@ -833,6 +834,360 @@
     }
 
     .st-signal span.lit { opacity: 1; }
+
+    /* ==================== CASSETTE DECK (o89 widget) ==================== */
+    .cassette-deck-wrap {
+      padding: 0 0 1.5rem;
+      margin-top: -1rem;
+    }
+
+    .cassette-deck-wrap .o89-deck-wrapper {
+      max-width: none;
+      width: 100%;
+      box-shadow: 0 0 32px var(--purple-glow), 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 0 30px rgba(19, 27, 61, 0.6);
+    }
+
+    /* OUTPOST 89 CASSETTE DECK WIDGET (from outpost_89_cassette_deck_widget.html) */
+    .o89-deck-wrapper {
+      width: 100%;
+      max-width: 860px;
+      background: #0d1226;
+      border: 1px solid #263159;
+      border-radius: 6px;
+      padding: 20px 24px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 0 30px rgba(19, 27, 61, 0.6);
+      position: relative;
+    }
+
+    .o89-deck-title {
+      color: #34d399;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .o89-deck-layout {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (max-width: 780px) {
+      .o89-deck-layout {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+      .o89-stack-col {
+        width: 100%;
+      }
+    }
+
+    /* Left Column: SVG Cassette + Controls */
+    .o89-player-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 350px;
+    }
+
+    .o89-cassette-stage {
+      width: 100%;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.12s ease;
+      filter: drop-shadow(0 8px 0 #070a14);
+    }
+
+    .o89-cassette-stage:hover {
+      transform: translateY(-2px);
+    }
+
+    .o89-cassette-stage:active {
+      transform: translateY(1px);
+    }
+
+    .o89-cassette-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      shape-rendering: crispEdges;
+    }
+
+    /* Smooth wheel rotation around exact SVG centers */
+    .o89-reel-spin {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: o89-wheel-rotate 2.4s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .o89-cassette-stage.is-playing .o89-reel-spin {
+      animation-play-state: running;
+    }
+
+    @keyframes o89-wheel-rotate {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Transport Controls Row */
+    .o89-transport {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.05fr;
+      gap: 12px;
+      width: 100%;
+      margin-top: 16px;
+    }
+
+    .o89-btn {
+      border: 2px solid #090d1a;
+      border-radius: 4px;
+      padding: 10px 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.06s ease, filter 0.12s ease;
+    }
+
+    .o89-btn:hover {
+      filter: brightness(1.07);
+    }
+
+    .o89-btn:active {
+      transform: translateY(3px);
+    }
+
+    .o89-btn-play {
+      background: #45b38c;
+      color: #071f17;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.25), 0 4px 0 #1f6b50;
+    }
+
+    .o89-btn-play:active {
+      box-shadow: 0 1px 0 #1f6b50;
+    }
+
+    .o89-btn-stop {
+      background: #d9534f;
+      color: #1f0707;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.2), 0 4px 0 #822623;
+    }
+
+    .o89-btn-stop:active {
+      box-shadow: 0 1px 0 #822623;
+    }
+
+    .o89-digital-box {
+      background: #0a0e1f;
+      border: 1px solid #263159;
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 8px;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    .o89-timer-display {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 11px;
+      color: #e2e8f0;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .o89-status-display {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #34d399;
+    }
+
+    .o89-status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 6px #34d399;
+    }
+
+    .o89-cassette-stage.is-playing ~ .o89-transport .o89-status-dot {
+      animation: o89-pulse 1s infinite alternate;
+    }
+
+    @keyframes o89-pulse {
+      from { opacity: 0.4; }
+      to { opacity: 1; }
+    }
+
+    /* Right Column: 2D Cassette Stack */
+    .o89-stack-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .o89-stack-hint {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #94a3b8;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .o89-stack-footer {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #64748b;
+      margin-top: 10px;
+      text-transform: uppercase;
+    }
+
+    .o89-spine-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .o89-spine-item {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 28px 1fr 28px;
+      align-items: center;
+      background: #475569;
+      border: 2px solid #090d1a;
+      border-radius: 3px;
+      padding: 0;
+      cursor: pointer;
+      height: 33px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 2px 0 #070a14;
+      transition: transform 0.1s ease, filter 0.12s ease;
+    }
+
+    .o89-spine-item:hover {
+      transform: translateX(4px);
+      filter: brightness(1.08);
+    }
+
+    .o89-spine-end {
+      height: 100%;
+      background: #4a586e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .o89-spine-end.left {
+      border-right: 2px solid #090d1a;
+    }
+
+    .o89-spine-end.right {
+      border-left: 2px solid #090d1a;
+    }
+
+    /* Mini screw circle on spine ends */
+    .o89-spine-screw {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #7c8ba1;
+      border: 1.5px solid #101622;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .o89-spine-screw::before,
+    .o89-spine-screw::after {
+      content: "";
+      position: absolute;
+      background: #1e293b;
+    }
+
+    .o89-spine-screw::before {
+      width: 7px;
+      height: 1.5px;
+      transform: rotate(45deg);
+    }
+
+    .o89-spine-screw::after {
+      width: 1.5px;
+      height: 7px;
+      transform: rotate(45deg);
+    }
+
+    .o89-spine-label {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 12px;
+      background: var(--spine-bg, #2c5d73);
+      color: var(--spine-fg, #f8fafc);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      position: relative;
+    }
+
+    /* Active Tape Spine Styling (Cream Label Center with Colored Side Bars) */
+    .o89-spine-item.is-active .o89-spine-label {
+      background: #f2ead8;
+      color: #161b26;
+      box-shadow:
+        inset 14px 0 0 var(--spine-bg),
+        inset -14px 0 0 var(--spine-bg);
+    }
+
+    .o89-spine-item.is-active {
+      outline: 1.5px solid #34d399;
+      outline-offset: 1px;
+    }
+
+    /* Off-screen YouTube IFrame */
+    #o89YtHiddenWrap {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      left: -9999px;
+      top: -9999px;
+      opacity: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .o89-cassette-stage.is-playing .o89-reel-spin { animation: none; }
+    }
   </style>
 </head>
 <body>
@@ -919,6 +1274,197 @@
           </div>
         </div>
 
+      </div>
+    </section>
+
+    <section class="cassette-deck-wrap" id="cassette-deck" aria-label="Cassette deck music player">
+      <div class="container">
+        <section class="o89-deck-wrapper" id="o89CassetteWidget">
+            <div class="o89-deck-title">
+              <span>// CASSETTE DECK</span>
+              <span id="o89AudioBadge" style="font-size: 10px; color: #64748b; letter-spacing: 0.08em;">YT AUDIO READY</span>
+            </div>
+
+            <div class="o89-deck-layout">
+              <!-- LEFT COLUMN: PIXEL-ART SVG CASSETTE & CONTROLS -->
+              <div class="o89-player-col">
+                <div class="o89-cassette-stage" id="o89CassetteStage" title="Click cassette to Play / Pause">
+                  <svg class="o89-cassette-svg" viewBox="0 0 360 226" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <!-- Clip path for the central tape window -->
+                      <clipPath id="o89WindowClip">
+                        <rect x="82" y="96" width="196" height="52" rx="26" ry="26" />
+                      </clipPath>
+                    </defs>
+
+                    <!-- Outer Pixel-Style Dark Shell Outline -->
+                    <path d="M12,4 H348 L356,12 V82 H359 V138 H356 V214 L348,222 H12 L4,214 V138 H1 V82 H4 V12 Z"
+                          fill="#0b0f19" />
+
+                    <!-- Main Slate-Blue Cassette Body -->
+                    <path d="M14,7 H346 L353,14 V84 H356 V136 H353 V212 L346,219 H14 L7,212 V136 H4 V84 H7 V14 Z"
+                          fill="#37465c" />
+
+                    <!-- Subtle Top & Left Inner Bevel Highlight -->
+                    <path d="M15,9 H345 L351,15 V211 L345,217 H15 L9,211 V15 Z"
+                          fill="none" stroke="#4d607c" stroke-width="2" />
+
+                    <!-- Recessed Label Area Border -->
+                    <rect x="28" y="23" width="304" height="142" rx="6" ry="6" fill="#161d2b" />
+
+                    <!-- Cream Paper Label Sticker -->
+                    <rect x="30" y="25" width="300" height="138" rx="4" ry="4" fill="#f2ead8" />
+
+                    <!-- Label Horizontal Color Stripes -->
+                    <rect id="o89StripeTop" x="30" y="82" width="300" height="16" fill="#58a399" />
+                    <rect id="o89StripeMid" x="30" y="98" width="300" height="16" fill="#f2ead8" />
+                    <rect id="o89StripeBot" x="30" y="114" width="300" height="16" fill="#e49b42" />
+
+                    <!-- Label Typography: Artist & Song -->
+                    <text id="o89SvgArtist" x="180" y="47" text-anchor="middle"
+                          fill="#181e2c" font-family="'JetBrains Mono', monospace"
+                          font-size="14.5" font-weight="800" letter-spacing="1.2">THE CRANBERRIES</text>
+
+                    <!-- Divider Rule -->
+                    <line x1="46" y1="54" x2="314" y2="54" stroke="#475569" stroke-width="1.5" />
+
+                    <text id="o89SvgSong" x="180" y="72" text-anchor="middle"
+                          fill="#181e2c" font-family="'JetBrains Mono', monospace"
+                          font-size="12.5" font-weight="700" letter-spacing="0.8">LINGER</text>
+
+                    <!-- Bottom Label Metadata -->
+                    <text x="42" y="153" text-anchor="start"
+                          fill="#181e2c" font-family="'JetBrains Mono', monospace"
+                          font-size="12" font-weight="800" letter-spacing="0.8">A-SIDE</text>
+
+                    <text x="318" y="153" text-anchor="end"
+                          fill="#181e2c" font-family="'JetBrains Mono', monospace"
+                          font-size="12" font-weight="800" letter-spacing="0.8">C-60</text>
+
+                    <!-- Dark Frame Around Pill-Shaped Tape Window -->
+                    <rect x="78" y="92" width="204" height="60" rx="30" ry="30" fill="#141a26" />
+                    <rect x="80" y="94" width="200" height="56" rx="28" ry="28" fill="#324156" />
+
+                    <!-- Clipped Interior of Tape Window -->
+                    <g clip-path="url(#o89WindowClip)">
+                      <!-- Smoked Window Backing -->
+                      <rect x="82" y="96" width="196" height="52" fill="#232b38" />
+
+                      <!-- Magnetic Tape Spools (Brown Tape Pack) -->
+                      <circle cx="115" cy="122" r="34" fill="#5e493e" stroke="#181e2c" stroke-width="2" />
+                      <circle cx="245" cy="122" r="30" fill="#5e493e" stroke="#181e2c" stroke-width="2" />
+
+                      <!-- Center Tape Bridge & Measurement Tick Marks -->
+                      <rect x="148" y="102" width="64" height="40" fill="#2b3545" stroke="#141a26" stroke-width="2" />
+                      <line x1="160" y1="112" x2="160" y2="132" stroke="#64748b" stroke-width="2" />
+                      <line x1="170" y1="114" x2="170" y2="130" stroke="#64748b" stroke-width="2" />
+                      <line x1="180" y1="110" x2="180" y2="134" stroke="#94a3b8" stroke-width="2" />
+                      <line x1="190" y1="114" x2="190" y2="130" stroke="#64748b" stroke-width="2" />
+                      <line x1="200" y1="112" x2="200" y2="132" stroke="#64748b" stroke-width="2" />
+
+                      <!-- Subtle Glass Reflection Sheen -->
+                      <polygon points="145,96 162,96 142,148 125,148" fill="rgba(255,255,255,0.06)" />
+                    </g>
+
+                    <!-- LEFT SPINNING REEL HUB (Exact center: 115, 122) -->
+                    <g class="o89-reel-spin">
+                      <circle cx="115" cy="122" r="22" fill="#18202c" stroke="#0b0f19" stroke-width="2" />
+                      <circle cx="115" cy="122" r="16" fill="#e2e8f0" />
+                      <circle cx="115" cy="122" r="11" fill="#18202c" />
+                      <!-- 6 Gear Teeth -->
+                      <rect x="113" y="105" width="4" height="6" fill="#e2e8f0" />
+                      <rect x="113" y="133" width="4" height="6" fill="#e2e8f0" />
+                      <rect x="98" y="120" width="6" height="4" fill="#e2e8f0" />
+                      <rect x="126" y="120" width="6" height="4" fill="#e2e8f0" />
+                      <rect x="103" y="110" width="4" height="5" transform="rotate(-45 105 112.5)" fill="#e2e8f0" />
+                      <rect x="123" y="129" width="4" height="5" transform="rotate(-45 125 131.5)" fill="#e2e8f0" />
+                    </g>
+
+                    <!-- RIGHT SPINNING REEL HUB (Exact center: 245, 122) -->
+                    <g class="o89-reel-spin">
+                      <circle cx="245" cy="122" r="22" fill="#18202c" stroke="#0b0f19" stroke-width="2" />
+                      <circle cx="245" cy="122" r="16" fill="#e2e8f0" />
+                      <circle cx="245" cy="122" r="11" fill="#18202c" />
+                      <!-- 6 Gear Teeth -->
+                      <rect x="243" y="105" width="4" height="6" fill="#e2e8f0" />
+                      <rect x="243" y="133" width="4" height="6" fill="#e2e8f0" />
+                      <rect x="228" y="120" width="6" height="4" fill="#e2e8f0" />
+                      <rect x="256" y="120" width="6" height="4" fill="#e2e8f0" />
+                      <rect x="233" y="110" width="4" height="5" transform="rotate(-45 235 112.5)" fill="#e2e8f0" />
+                      <rect x="253" y="129" width="4" height="5" transform="rotate(-45 255 131.5)" fill="#e2e8f0" />
+                    </g>
+
+                    <!-- Bottom Trapezoidal Tape Bridge -->
+                    <polygon points="72,175 288,175 298,217 62,217" fill="#2b3749" stroke="#111722" stroke-width="2.5" />
+                    <line x1="75" y1="178" x2="285" y2="178" stroke="#475872" stroke-width="2" />
+
+                    <!-- Bridge Guide Holes & Pins -->
+                    <circle cx="105" cy="204" r="7" fill="#111722" stroke="#475872" stroke-width="1.5" />
+                    <circle cx="255" cy="204" r="7" fill="#111722" stroke="#475872" stroke-width="1.5" />
+                    <rect x="138" y="200" width="12" height="9" rx="2" fill="#111722" stroke="#475872" stroke-width="1.5" />
+                    <rect x="210" y="200" width="12" height="9" rx="2" fill="#111722" stroke="#475872" stroke-width="1.5" />
+
+                    <!-- 5 Metallic Phillips Screws -->
+                    <!-- Top Left -->
+                    <g transform="translate(18, 18)">
+                      <circle r="6" fill="#64748b" stroke="#0f1522" stroke-width="1.5" />
+                      <line x1="-3" y1="-3" x2="3" y2="3" stroke="#1e293b" stroke-width="1.5" />
+                      <line x1="3" y1="-3" x2="-3" y2="3" stroke="#1e293b" stroke-width="1.5" />
+                    </g>
+                    <!-- Top Right -->
+                    <g transform="translate(342, 18)">
+                      <circle r="6" fill="#64748b" stroke="#0f1522" stroke-width="1.5" />
+                      <line x1="-3" y1="-3" x2="3" y2="3" stroke="#1e293b" stroke-width="1.5" />
+                      <line x1="3" y1="-3" x2="-3" y2="3" stroke="#1e293b" stroke-width="1.5" />
+                    </g>
+                    <!-- Bottom Left -->
+                    <g transform="translate(18, 206)">
+                      <circle r="6" fill="#64748b" stroke="#0f1522" stroke-width="1.5" />
+                      <line x1="-3" y1="-3" x2="3" y2="3" stroke="#1e293b" stroke-width="1.5" />
+                      <line x1="3" y1="-3" x2="-3" y2="3" stroke="#1e293b" stroke-width="1.5" />
+                    </g>
+                    <!-- Bottom Right -->
+                    <g transform="translate(342, 206)">
+                      <circle r="6" fill="#64748b" stroke="#0f1522" stroke-width="1.5" />
+                      <line x1="-3" y1="-3" x2="3" y2="3" stroke="#1e293b" stroke-width="1.5" />
+                      <line x1="3" y1="-3" x2="-3" y2="3" stroke="#1e293b" stroke-width="1.5" />
+                    </g>
+                    <!-- Center Bridge Screw -->
+                    <g transform="translate(180, 190)">
+                      <circle r="5" fill="#64748b" stroke="#0f1522" stroke-width="1.5" />
+                      <line x1="-2.5" y1="-2.5" x2="2.5" y2="2.5" stroke="#1e293b" stroke-width="1.5" />
+                      <line x1="2.5" y1="-2.5" x2="-2.5" y2="2.5" stroke="#1e293b" stroke-width="1.5" />
+                    </g>
+                  </svg>
+                </div>
+
+                <!-- Transport Controls -->
+                <div class="o89-transport">
+                  <button type="button" class="o89-btn o89-btn-play" id="o89PlayBtn">▶ PLAY</button>
+                  <button type="button" class="o89-btn o89-btn-stop" id="o89StopBtn">■ STOP</button>
+                  <div class="o89-digital-box">
+                    <div class="o89-timer-display" id="o89Timer">00:00</div>
+                    <div class="o89-status-display" id="o89Status">
+                      <span class="o89-status-dot"></span>
+                      <span id="o89StatusText">READY</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- RIGHT COLUMN: 2D CASSETTE STACK -->
+              <div class="o89-stack-col">
+                <div class="o89-stack-hint">TAPES STACK (CLICK TO PLAY)</div>
+                <div class="o89-spine-list" id="o89SpineList"></div>
+                <div class="o89-stack-footer">SELECT A TAPE</div>
+              </div>
+            </div>
+
+            <!-- Hidden YouTube Player Target -->
+            <div id="o89YtHiddenWrap" aria-hidden="true">
+              <div id="o89YtFrame"></div>
+            </div>
+          </section>
       </div>
     </section>
 
@@ -1282,6 +1828,297 @@
       }
 
       scheduleNext();
+    })();
+
+    /* === CASSETTE DECK (o89 widget / hidden YouTube audio) === */
+    (function () {
+      // Single-song cassette catalog with YouTube Video IDs & matching label colors
+      const TAPES = [
+        {
+          id: "linger",
+          artist: "THE CRANBERRIES",
+          song: "LINGER",
+          spineBg: "#4e9a8e",
+          spineFg: "#ffffff",
+          stripeTop: "#58a399",
+          stripeBot: "#e49b42",
+          youtubeId: "G6Kspj3OO0s"
+        },
+        {
+          id: "drugs",
+          artist: "THE VERVE",
+          song: "THE DRUGS DON'T WORK",
+          spineBg: "#2c5d73",
+          spineFg: "#ffffff",
+          stripeTop: "#2c5d73",
+          stripeBot: "#58a399",
+          youtubeId: "ToQ0n3itoII"
+        },
+        {
+          id: "common",
+          artist: "PULP",
+          song: "COMMON PEOPLE",
+          spineBg: "#df9336",
+          spineFg: "#181e2c",
+          stripeTop: "#df9336",
+          stripeBot: "#4e9a8e",
+          youtubeId: "yuTMWgOduFM"
+        },
+        {
+          id: "creep",
+          artist: "RADIOHEAD",
+          song: "CREEP",
+          spineBg: "#3a3f47",
+          spineFg: "#ffffff",
+          stripeTop: "#475569",
+          stripeBot: "#94a3b8",
+          youtubeId: "XFkzRNyygfk"
+        },
+        {
+          id: "bridge",
+          artist: "RED HOT CHILI PEPPERS",
+          song: "UNDER THE BRIDGE",
+          spineBg: "#c43c35",
+          spineFg: "#ffffff",
+          stripeTop: "#c43c35",
+          stripeBot: "#e49b42",
+          youtubeId: "GLvohMXgcBo"
+        },
+        {
+          id: "everybody",
+          artist: "BACKSTREET BOYS",
+          song: "EVERYBODY",
+          spineBg: "#3b5598",
+          spineFg: "#ffffff",
+          stripeTop: "#3b5598",
+          stripeBot: "#60a5fa",
+          youtubeId: "6M6samPEMpM"
+        },
+        {
+          id: "ironic",
+          artist: "ALANIS MORISSETTE",
+          song: "IRONIC",
+          spineBg: "#e3ba3b",
+          spineFg: "#181e2c",
+          stripeTop: "#e3ba3b",
+          stripeBot: "#4e9a8e",
+          youtubeId: "Jne9t8sHpUc"
+        }
+      ];
+
+      if (!document.getElementById("o89CassetteStage") || !document.getElementById("o89YtFrame")) return;
+
+      // DOM References
+      const stageEl = document.getElementById("o89CassetteStage");
+      const svgArtistEl = document.getElementById("o89SvgArtist");
+      const svgSongEl = document.getElementById("o89SvgSong");
+      const stripeTopEl = document.getElementById("o89StripeTop");
+      const stripeBotEl = document.getElementById("o89StripeBot");
+      const playBtn = document.getElementById("o89PlayBtn");
+      const stopBtn = document.getElementById("o89StopBtn");
+      const timerEl = document.getElementById("o89Timer");
+      const statusTextEl = document.getElementById("o89StatusText");
+      const spineListEl = document.getElementById("o89SpineList");
+
+      let currentIndex = 0;
+      let isPlaying = false;
+      let ytPlayer = null;
+      let ytReady = false;
+      let clockInterval = null;
+      let fallbackSeconds = 0;
+
+      // Format seconds into MM:SS
+      function formatMMSS(totalSeconds) {
+        const s = Math.max(0, Math.floor(totalSeconds));
+        const mins = String(Math.floor(s / 60)).padStart(2, "0");
+        const secs = String(s % 60).padStart(2, "0");
+        return `${mins}:${secs}`;
+      }
+
+      // Scale font size slightly if artist/song string is long so it stays inside the label
+      function fitLabelText(el, text, baseSize, maxChars) {
+        el.textContent = text;
+        if (text.length > maxChars) {
+          const scaled = Math.max(9.5, baseSize * (maxChars / text.length));
+          el.setAttribute("font-size", scaled.toFixed(1));
+        } else {
+          el.setAttribute("font-size", String(baseSize));
+        }
+      }
+
+      // Update UI between Playing & Paused/Ready
+      function setPlaybackVisuals(playing) {
+        isPlaying = playing;
+        stageEl.classList.toggle("is-playing", playing);
+        playBtn.textContent = playing ? "❚❚ PAUSE" : "▶ PLAY";
+        statusTextEl.textContent = playing ? "PLAYING" : "READY";
+
+        clearInterval(clockInterval);
+        if (playing) {
+          clockInterval = setInterval(() => {
+            if (ytReady && ytPlayer && typeof ytPlayer.getCurrentTime === "function") {
+              const ytTime = ytPlayer.getCurrentTime();
+              if (ytTime > 0) {
+                fallbackSeconds = ytTime;
+              } else {
+                fallbackSeconds += 0.5;
+              }
+            } else {
+              fallbackSeconds += 0.5;
+            }
+            timerEl.textContent = formatMMSS(fallbackSeconds);
+          }, 500);
+        }
+      }
+
+      // Render the 7 2D cassette spines
+      function renderSpines() {
+        spineListEl.innerHTML = "";
+        TAPES.forEach((tape, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "o89-spine-item" + (idx === currentIndex ? " is-active" : "");
+          btn.style.setProperty("--spine-bg", tape.spineBg);
+          btn.style.setProperty("--spine-fg", tape.spineFg);
+
+          btn.innerHTML = `
+            <span class="o89-spine-end left"><span class="o89-spine-screw"></span></span>
+            <span class="o89-spine-label">${tape.artist} &bull; ${tape.song}</span>
+            <span class="o89-spine-end right"><span class="o89-spine-screw"></span></span>
+          `;
+
+          btn.addEventListener("click", () => loadTape(idx, true));
+          spineListEl.appendChild(btn);
+        });
+      }
+
+      // Load selected tape onto SVG cassette and optionally start playback
+      function loadTape(index, autoPlay) {
+        currentIndex = index;
+        const tape = TAPES[currentIndex];
+
+        fitLabelText(svgArtistEl, tape.artist, 14.5, 19);
+        fitLabelText(svgSongEl, tape.song, 12.5, 22);
+        stripeTopEl.setAttribute("fill", tape.stripeTop);
+        stripeBotEl.setAttribute("fill", tape.stripeBot);
+
+        fallbackSeconds = 0;
+        timerEl.textContent = "00:00";
+        renderSpines();
+
+        if (ytReady && ytPlayer) {
+          if (autoPlay) {
+            ytPlayer.loadVideoById(tape.youtubeId);
+            setPlaybackVisuals(true);
+          } else {
+            ytPlayer.cueVideoById(tape.youtubeId);
+            setPlaybackVisuals(false);
+          }
+        } else if (autoPlay) {
+          setPlaybackVisuals(true);
+        }
+      }
+
+      function startPlay() {
+        const tape = TAPES[currentIndex];
+        if (ytReady && ytPlayer) {
+          const loadedUrl = ytPlayer.getVideoUrl ? ytPlayer.getVideoUrl() : "";
+          if (!loadedUrl.includes(tape.youtubeId)) {
+            ytPlayer.loadVideoById(tape.youtubeId);
+          } else {
+            ytPlayer.playVideo();
+          }
+        }
+        setPlaybackVisuals(true);
+      }
+
+      function pausePlay() {
+        if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === "function") {
+          ytPlayer.pauseVideo();
+        }
+        setPlaybackVisuals(false);
+      }
+
+      function stopPlay() {
+        if (ytReady && ytPlayer && typeof ytPlayer.stopVideo === "function") {
+          ytPlayer.stopVideo();
+        }
+        fallbackSeconds = 0;
+        timerEl.textContent = "00:00";
+        setPlaybackVisuals(false);
+      }
+
+      // Event Listeners
+      stageEl.addEventListener("click", () => {
+        if (isPlaying) pausePlay();
+        else startPlay();
+      });
+
+      playBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (isPlaying) pausePlay();
+        else startPlay();
+      });
+
+      stopBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        stopPlay();
+      });
+
+      let ytPlayerCreated = false;
+
+      function createO89YtPlayer() {
+        if (ytPlayerCreated) return;
+        ytPlayerCreated = true;
+        ytPlayer = new YT.Player("o89YtFrame", {
+          height: "1",
+          width: "1",
+          videoId: TAPES[currentIndex].youtubeId,
+          playerVars: {
+            playsinline: 1,
+            controls: 0,
+            disablekb: 1,
+            fs: 0,
+            modestbranding: 1,
+            rel: 0,
+            origin: window.location.origin
+          },
+          events: {
+            onReady: function () {
+              ytReady = true;
+              if (isPlaying) {
+                ytPlayer.playVideo();
+              }
+            },
+            onStateChange: function (e) {
+              if (e.data === YT.PlayerState.PLAYING) {
+                setPlaybackVisuals(true);
+              } else if (e.data === YT.PlayerState.PAUSED) {
+                setPlaybackVisuals(false);
+              } else if (e.data === YT.PlayerState.ENDED) {
+                stopPlay();
+              }
+            }
+          }
+        });
+      }
+
+      const prevYtReady = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = function () {
+        if (typeof prevYtReady === "function") prevYtReady();
+        createO89YtPlayer();
+      };
+
+      if (window.YT && window.YT.Player) {
+        createO89YtPlayer();
+      } else {
+        const ytScript = document.createElement("script");
+        ytScript.src = "https://www.youtube.com/iframe_api";
+        document.head.appendChild(ytScript);
+      }
+
+      // Boot initial tape
+      loadTape(0, false);
     })();
 
     /* === STATUS CYCLE === */
